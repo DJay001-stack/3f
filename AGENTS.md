@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep TanStack Start file routes and server functions; the deployment runtime is Cloudflare Workers.
+- Store editorial content and commercial data in Lovable Cloud, with RLS and server-side administrator authorization.
+- Keep roles in user_roles, never in editable user metadata; grant the initial administrator only after email verification.
+- Route modules render shared storefront modules; content sections are data-driven and reusable.
