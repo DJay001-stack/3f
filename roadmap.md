@@ -1,8 +1,8 @@
 # Fish and Fresh Food — travaux
 - [ ] Identité visuelle, logo original et favicon carré ; photo professionnelle confirmée.
-- [ ] Pages publiques et catalogue sans prix ni stocks inventés.
+- [x] Pages publiques et catalogue sans prix ni stocks inventés.
 - [ ] Administration sécurisée, données persistantes et éditeur de contenu.
-- [ ] Panier, enregistrement des commandes et messages.
+- [x] Panier, enregistrement des commandes et messages.
 - [ ] Vérifications ordinateur et téléphone.
 - [x] WhatsApp confirmé : +226 06 73 77 77 ; administrateurs avec email et rôle uniquement.
 - [ ] Activation commerciale : attend les prix, disponibilités, horaires et coordonnées confirmés.

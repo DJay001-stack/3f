@@ -1,7 +1,7 @@
 import { createServerFn } from '@tanstack/react-start';
 import { createClient } from '@supabase/supabase-js';
 import { z } from 'zod';
-import type { Database } from '@/integrations/supabase/types';
+import type { Database, Json } from '@/integrations/supabase/types';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { notifyOwner } from '@lovable.dev/email-js';
 
@@ -23,7 +23,7 @@ export const placeOrder=createServerFn({method:'POST'}).inputValidator(z.object(
 const tableSchema=z.enum(['pages','page_sections','product_categories','products','blog_posts','testimonials','banners','media_library','orders','contact_messages','site_settings','activity_logs','user_roles']);
 export const readAdmin=createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).inputValidator(z.object({table:tableSchema})).handler(async({context,data})=>{
  const role=await context.supabase.rpc('is_admin');if(role.error||!role.data) throw new Error('Accès réservé aux administrateurs autorisés.');
- const {data:rows,error}=await context.supabase.from(data.table).select('*').limit(500);if(error)throw new Error(error.message);return rows as unknown as Record<string,unknown>[];
+ const {data:rows,error}=await context.supabase.from(data.table).select('*').limit(500);if(error)throw new Error(error.message);return rows as unknown as {[key:string]:Json}[];
 });
 export const saveAdmin=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({table:tableSchema,row:z.record(z.string(),z.unknown()),action:z.enum(['save','delete'])})).handler(async({context,data})=>{
  const role=await context.supabase.rpc('is_admin');if(role.error||!role.data)throw new Error('Accès refusé.');
@@ -35,4 +35,7 @@ export const saveAdmin=createServerFn({method:'POST'}).middleware([requireSupaba
  if(data.action==='delete'){const res=await supabaseAdmin.from(data.table).delete().eq('id',id);error=res.error;}else{const res=await supabaseAdmin.from(data.table).upsert({...data.row,id} as never);error=res.error;}
  if(error)throw new Error(error.message);
  const log=await supabaseAdmin.from('activity_logs').insert({user_id:context.userId,action:data.action,entity:data.table,entity_id:id,previous_data:prior.data});if(log.error)throw new Error('Modification enregistrée, mais historique indisponible.');return {id};
+});
+export const adminStatus=createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
+ const role=await context.supabase.rpc('is_admin');return {isAdmin:!role.error&&role.data===true};
 });
