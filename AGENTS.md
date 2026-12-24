@@ -30,7 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application architecture
-- Keep TanStack Start file routes and server functions; the deployment runtime is Cloudflare Workers.
+- Keep TanStack Start file routes and server functions; use Cloudflare Workers on Lovable and Nitro's Vercel preset on Vercel to preserve both deployment targets.
+- Materialize existing asset pointers at their original paths only during Vercel builds from an explicitly configured public HTTPS origin; never commit downloaded media or proxy private preview credentials.
 - Store editorial content and commercial data in Lovable Cloud, with RLS and server-side administrator authorization.
 - Keep roles in user_roles, never in editable user metadata; grant the initial administrator only after email verification.
 - Route modules render shared storefront modules; content sections are data-driven and reusable.
